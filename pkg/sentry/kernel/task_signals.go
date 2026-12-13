@@ -882,7 +882,7 @@ func (t *Task) SigaltStack(setaddr hostarch.Addr, oldaddr hostarch.Addr) (*Sysca
 		case linux.SS_DISABLE:
 			// The stack size is ignored.
 		case 0, linux.SS_ONSTACK:
-			if alt.Size < arch.MinSignalStackSize {
+			if alt.Size < linux.MINSIGSTKSZ {
 				return nil, linuxerr.ENOMEM
 			}
 		default:

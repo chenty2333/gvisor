@@ -105,6 +105,17 @@ TEST(SigaltstackTest, InvalidStack) {
   EXPECT_EQ(old.ss_flags, 0);
 }
 
+TEST(SigaltstackTest, AcceptsAutodisarm) {
+  constexpr int kAutodisarm = 1 << 31;  // SS_AUTODISARM
+  std::vector<char> stack_mem(SIGSTKSZ);
+  stack_t stack = {stack_mem.data(), kAutodisarm, stack_mem.size()};
+  auto const cleanup_sigstack =
+      ASSERT_NO_ERRNO_AND_VALUE(ScopedSigaltstack(stack));
+
+  stack_t disable = {nullptr, SS_DISABLE | kAutodisarm, 0};
+  EXPECT_THAT(sigaltstack(&disable, nullptr), SyscallSucceeds());
+}
+
 TEST(SigaltstackTest, CopyOutFault) {
   std::vector<char> stack_mem(SIGSTKSZ);
   stack_t stack = {stack_mem.data(), SS_ONSTACK, stack_mem.size()};

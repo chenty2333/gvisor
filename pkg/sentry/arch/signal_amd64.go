@@ -32,9 +32,6 @@ import (
 	"gvisor.dev/gvisor/pkg/usermem"
 )
 
-// MinSignalStackSize is the minimum stack size accepted by sigaltstack(2).
-const MinSignalStackSize = 2048
-
 // SignalContext64 is equivalent to struct sigcontext, the type passed as the
 // second argument to signal handlers set by signal(2).
 //
